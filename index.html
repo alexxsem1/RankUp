@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RankUp</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!--бургер-->
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+    <!--навигация-->
+    <nav class="main-nav">
+        <h1>Rank<span class="title_up">Up</span></h1>
+        
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="site2.html">Игры</a></li>
+            <li><a href="contacts.html">Лидерборд</a></li>
+            <li id="admin-link" style="display: none;"><a href="admin.html">Админ-панель</a></li>
+        </ul>
+
+        <button id="login-btn" class="login-btn">Войти</button>
+
+        <div id="user-menu" class="user-menu" style="display: none;">
+            <span id="user-display-name" class="user-name">Пользователь</span>
+            <button id="logout-btn" class="logout-btn-small">Выйти</button>
+        </div>
+    </nav>
+
+    <!--модальное окно аунтетификации-->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+
+            <button class="modal-close" id="modal-close">✕</button>
+
+            <h2 class="auth-title">Добро пожаловать!</h2>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Вход</button>
+                <button class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль (мин. 6 символов):</label>
+                    <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <!--форма добавления игры удалена по требованию 10 лабы-->
+
+    <h2 class="games-header">Наши игры</h2>
+    <!--панель поиска и фильтров-->
+    <section class="filters-section">
+        <h2>Поиск и фильтры</h2>
+        
+        <div class="filters-grid">
+            <div class="filter-group">
+                <label for="search-input">Поиск по названию:</label>
+                <input type="text" id="search-input" placeholder="Введите название...">
+            </div>
+            
+            <div class="filter-group">
+                <label for="genre-filter">Жанр:</label>
+                <select id="genre-filter">
+                    <option value="">Все жанры</option>
+                    <option value="RPG">RPG</option>
+                    <option value="MOBA">MOBA</option>
+                    <option value="Battle Royale">Battle Royale</option>
+                    <option value="Шутер">Шутер</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="rating-filter">Мин. рейтинг:</label>
+                <input type="number" id="rating-filter" min="0" max="10" step="0.5" placeholder="0">
+            </div>
+            
+            <div class="filter-group">
+                <label for="sort-filter">Сортировка:</label>
+                <select id="sort-filter">
+                    <option value="default">По умолчанию</option>
+                    <option value="rating-desc">Рейтинг ↓</option>
+                    <option value="rating-asc">Рейтинг ↑</option>
+                    <option value="title-asc">Название А-Я</option>
+                    <option value="title-desc">Название Я-А</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="filters-actions">
+            <button id="reset-filters" class="reset-btn">Сбросить фильтры</button>
+            <span id="results-count" class="results-count">Найдено: 0</span>
+        </div>
+    </section>
+
+    <!--блок с карточками-->
+    <div class="card-container" id="games-container">
+        <p id="loading">Загрузка игр...</p>
+    </div>
+
+    <!--лидерборд-->
+    <section class="leaderboard-section">
+        <h2>Таблица рекордов</h2>
+        
+        <!-- Форма добавления рекорда -->
+        <form id="score-form" class="score-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="player-name">Имя игрока:</label>
+                    <input type="text" id="player-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-score">Очки:</label>
+                    <input type="number" id="player-score" placeholder="1000" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="game-title">Игра:</label>
+                    <select id="game-title" required>
+                        <option value="">Выберите игру</option>
+                        <option value="Factorio">Factorio</option>
+                        <option value="Terraria">Terraria</option>
+                        <option value="Stardew Valley">Stardew Valley</option>
+                    </select>
+                </div>
+                <button type="submit" class="score-btn">Добавить</button>
+            </div>
+        </form>
+        
+        <!-- Фильтр по игре -->
+        <div class="leaderboard-filter">
+            <label for="leaderboard-game-filter">Фильтр по игре:</label>
+            <select id="leaderboard-game-filter">
+                <option value="">Все игры</option>
+                <option value="Factorio">Factorio</option>
+                <option value="Terraria">Terraria</option>
+                <option value="Stardew Valley">Stardew Valley</option>
+            </select>
+        </div>
+        
+        <!-- Таблица рекордов -->
+        <div class="leaderboard-table-wrapper">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Место</th>
+                        <th>Игрок</th>
+                        <th>Очки</th>
+                        <th>Игра</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <tr>
+                        <td colspan="4" style="text-align: center;">Загрузка...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!--Модальное окно для редактировнаия-->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-window">
+            <h2>Редактировать игру</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+
+                <div class="form-group">
+                    <label for="edit-title">Название игры:</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-genre">Жанр:</label>
+                    <input type="text" id="edit-genre" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-releaseDate">Дата выхода:</label>
+                    <input type="date" id="edit-releaseDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-rating">Рейтинг (0-10):</label>
+                    <input type="number" id="edit-rating" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-imageUrl">Название игры:</label>
+                    <input type="url" id="edit-imageUrl" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancel-edit">Отмена</button>
+                    <button type="submit" class="save-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+
+    <script src="js/script.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBehyhGQN5RReotfYEFYusgHDv_3QsbriA",
+            authDomain: "rankup-3912c.firebaseapp.com",
+            projectId: "rankup-3912c",
+            storageBucket: "rankup-3912c.firebasestorage.app",
+            messagingSenderId: "115822335237",
+            appId: "1:115822335237:web:cc31272974ad82f5f9536c"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);   
+        const analytics = getAnalytics(app);
+
+        console.log('Firebase подключен!');
+        console.log('Project ID:', firebaseConfig.projectId);
+        console.log('Firestore готов к работе!');
+        console.log('Auth готов!');
+
+        window.firebaseConfig = firebaseConfig;
+        window.db = db;
+        window.auth = auth;           
+        window.firebaseReady = true;
+    </script>
+       
+</body>
+</html>
